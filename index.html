@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison — Curated Home Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">Maison</a>
+
+    <nav class="header-nav" id="headerNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-item active">Home</a>
+      <a href="collection.html?col=new-in" class="nav-item">New In</a>
+      <a href="collection.html?col=living" class="nav-item">Living</a>
+      <a href="collection.html?col=bedroom" class="nav-item">Bedroom</a>
+      <a href="collection.html?col=kitchen" class="nav-item">Kitchen</a>
+      <a href="collection.html?col=lighting" class="nav-item">Lighting</a>
+      <a href="collection.html?col=outdoor" class="nav-item">Outdoor</a>
+      <a href="collection.html?col=office" class="nav-item">Office</a>
+    </nav>
+    <button class="nav-more" id="navMore" aria-label="More collections">
+      <span>More</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="search.html" class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </a>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <a href="login.html" class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ DRAWER OVERLAY ══════════════ -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- ══════════════ MOBILE DRAWER ══════════════ -->
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Shop collections">
+  <div class="mob-drawer__inner">
+    <nav class="mob-drawer__collections" id="collectionNav" aria-label="Collections">
+      <div class="col-item active" data-col="new-in" role="button" tabindex="0"><div class="col-item__name">New In</div><div class="col-item__count">8 items</div></div>
+      <div class="col-item" data-col="living" role="button" tabindex="0"><div class="col-item__name">Living</div><div class="col-item__count">6 items</div></div>
+      <div class="col-item" data-col="bedroom" role="button" tabindex="0"><div class="col-item__name">Bedroom</div><div class="col-item__count">5 items</div></div>
+      <div class="col-item" data-col="kitchen" role="button" tabindex="0"><div class="col-item__name">Kitchen</div><div class="col-item__count">7 items</div></div>
+      <div class="col-item" data-col="lighting" role="button" tabindex="0"><div class="col-item__name">Lighting</div><div class="col-item__count">4 items</div></div>
+      <div class="col-item" data-col="outdoor" role="button" tabindex="0"><div class="col-item__name">Outdoor</div><div class="col-item__count">5 items</div></div>
+      <div class="col-item" data-col="office" role="button" tabindex="0"><div class="col-item__name">Office</div><div class="col-item__count">4 items</div></div>
+    </nav>
+    <div class="mob-drawer__products" id="productsPanel">
+      <div class="col-section active" data-section="new-in"><div class="col-section__head"><span class="col-section__title">New In</span><span class="col-section__count">8 items</span></div><div class="col-section__grid" id="grid-new-in"></div></div>
+      <div class="col-section" data-section="living"><div class="col-section__head"><span class="col-section__title">Living</span><span class="col-section__count">6 items</span></div><div class="col-section__grid" id="grid-living"></div></div>
+      <div class="col-section" data-section="bedroom"><div class="col-section__head"><span class="col-section__title">Bedroom</span><span class="col-section__count">5 items</span></div><div class="col-section__grid" id="grid-bedroom"></div></div>
+      <div class="col-section" data-section="kitchen"><div class="col-section__head"><span class="col-section__title">Kitchen</span><span class="col-section__count">7 items</span></div><div class="col-section__grid" id="grid-kitchen"></div></div>
+      <div class="col-section" data-section="lighting"><div class="col-section__head"><span class="col-section__title">Lighting</span><span class="col-section__count">4 items</span></div><div class="col-section__grid" id="grid-lighting"></div></div>
+      <div class="col-section" data-section="outdoor"><div class="col-section__head"><span class="col-section__title">Outdoor</span><span class="col-section__count">5 items</span></div><div class="col-section__grid" id="grid-outdoor"></div></div>
+      <div class="col-section" data-section="office"><div class="col-section__head"><span class="col-section__title">Office</span><span class="col-section__count">4 items</span></div><div class="col-section__grid" id="grid-office"></div></div>
+    </div>
+  </div>
+  <div class="mob-drawer__footer"><a href="collection.html" class="drawer-cta">Shop All Collections →</a></div>
+</div>
+
+<!-- ══════════════ CART DRAWER ══════════════ -->
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="cart-drawer__header">
+    <span class="cart-drawer__title">Your Cart</span>
+    <button class="cart-drawer__close" id="cartClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-drawer__body">
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Your cart is empty</p>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-drawer__footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">£0</span></div>
+    <button class="cart-checkout" onclick="showToast('Checkout coming soon!')">Checkout</button>
+  </div>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__grid"></div>
+  <div class="hero__content">
+    <div class="hero__eyebrow">Spring / Summer 2026</div>
+    <h1 class="hero__title">Curated for<br>Modern Living</h1>
+    <p class="hero__desc">Thoughtfully designed pieces that bring warmth, comfort, and timeless style to every corner of your home.</p>
+    <div class="hero__cta-group">
+      <a href="collection.html" class="btn btn-primary">Shop New Arrivals</a>
+      <a href="collection.html?col=living" class="btn btn-ghost">Explore Living</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee">
+  <div class="marquee__track">
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Free UK delivery over £50</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>30-day hassle-free returns</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>2-year warranty on all items</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Handcrafted with care</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Sustainably sourced materials</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Free UK delivery over £50</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>30-day hassle-free returns</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>2-year warranty on all items</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Handcrafted with care</div>
+    <div class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Sustainably sourced materials</div>
+  </div>
+</div>
+
+<!-- ══════════════ NEW ARRIVALS ══════════════ -->
+<section class="page-section page-section--bg">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <h2>New Arrivals</h2>
+        <p>Fresh finds for the season ahead</p>
+      </div>
+      <a href="collection.html?col=new-in">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="cq-wrapper">
+      <div class="product-grid" id="newArrivalsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SHOP BY CATEGORY ══════════════ -->
+<section class="page-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <h2>Shop by Room</h2>
+        <p>Find pieces tailored to every space</p>
+      </div>
+      <a href="collection.html">All rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="cq-wrapper">
+      <div class="tiles-grid">
+        <div class="tile" onclick="navigateTo('collection.html?col=living')">
+          <div class="tile__emoji">🌿</div>
+          <div class="tile__title">Living</div>
+          <div class="tile__count">6 items</div>
+          <div class="tile__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="tile" onclick="navigateTo('collection.html?col=bedroom')">
+          <div class="tile__emoji">🛏</div>
+          <div class="tile__title">Bedroom</div>
+          <div class="tile__count">5 items</div>
+          <div class="tile__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="tile" onclick="navigateTo('collection.html?col=kitchen')">
+          <div class="tile__emoji">🍳</div>
+          <div class="tile__title">Kitchen</div>
+          <div class="tile__count">7 items</div>
+          <div class="tile__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="tile" onclick="navigateTo('collection.html?col=lighting')">
+          <div class="tile__emoji">💡</div>
+          <div class="tile__title">Lighting</div>
+          <div class="tile__count">4 items</div>
+          <div class="tile__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="tile" onclick="navigateTo('collection.html?col=outdoor')">
+          <div class="tile__emoji">🌅</div>
+          <div class="tile__title">Outdoor</div>
+          <div class="tile__count">5 items</div>
+          <div class="tile__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="tile" onclick="navigateTo('collection.html?col=office')">
+          <div class="tile__emoji">🖥️</div>
+          <div class="tile__title">Office</div>
+          <div class="tile__count">4 items</div>
+          <div class="tile__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FEATURED ══════════════ -->
+<section class="page-section page-section--bg">
+  <div class="section-inner">
+    <div class="cq-wrapper">
+      <div class="featured-banner">
+        <div class="featured-banner__content">
+          <span class="featured-banner__tag">Editor's Pick</span>
+          <h3 class="featured-banner__title">The Cloud Sofa</h3>
+          <p class="featured-banner__desc">Bouclé 3-seater with deep cushions. Four colour options. Handcrafted in Portugal with a 5-year frame warranty.</p>
+          <a href="product.html?id=cloud-sofa" class="btn btn-primary" style="width:fit-content;">Shop Now — £1,290</a>
+        </div>
+        <div class="featured-banner__img">☁️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BESTSELLERS ══════════════ -->
+<section class="page-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <h2>Bestsellers</h2>
+        <p>Our most-loved pieces this month</p>
+      </div>
+      <a href="collection.html">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="cq-wrapper">
+      <div class="product-grid" id="bestsellersGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ NEWSLETTER ══════════════ -->
+<section class="page-section page-section--bg">
+  <div class="section-inner">
+    <div class="cq-wrapper">
+      <div class="newsletter">
+        <h3>Join the Maison List</h3>
+        <p>Get early access to new drops, exclusive offers, and styling tips.</p>
+        <form class="newsletter__form" onsubmit="event.preventDefault();showToast('Subscribed successfully!');">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="collection.html?col=new-in">New In</a>
+        <a href="collection.html?col=living">Living</a>
+        <a href="collection.html?col=bedroom">Bedroom</a>
+        <a href="collection.html?col=kitchen">Kitchen</a>
+        <a href="collection.html?col=lighting">Lighting</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Track Order</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Maison. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4c0 2.2-1.8 4-4 4"/><path d="M12 16l-2 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ TOASTS ══════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══════════════ PAGE TRANSITION ══════════════ -->
+<div class="page-transition" id="pageTransition"></div>
+
+<script src="app.js"></script>
+<script>
+// Populate home page grids
+document.addEventListener('DOMContentLoaded', ()=>{
+  const newIds = ["arch-floor-lamp","cloud-sofa","terrazzo-tray","woven-throw","walnut-side-table","ceramic-vase-set","linen-duvet-cover","pendant-shade"];
+  const bestIds = ["cloud-sofa","ceramic-mug-set","ergonomic-chair","linen-duvet-cover","arch-floor-lamp","oak-coffee-table"];
+  document.getElementById('newArrivalsGrid').innerHTML = newIds.map(id=>renderProductCard(PRODUCTS[id])).join('');
+  document.getElementById('bestsellersGrid').innerHTML = bestIds.map(id=>renderProductCard(PRODUCTS[id])).join('');
+});
+</script>
+</body>
+</html>

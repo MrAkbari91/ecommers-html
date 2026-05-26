@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collections — Maison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">Maison</a>
+    <nav class="header-nav" id="headerNav" aria-label="Main navigation">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="collection.html?col=new-in" class="nav-item">New In</a>
+      <a href="collection.html?col=living" class="nav-item">Living</a>
+      <a href="collection.html?col=bedroom" class="nav-item">Bedroom</a>
+      <a href="collection.html?col=kitchen" class="nav-item">Kitchen</a>
+      <a href="collection.html?col=lighting" class="nav-item">Lighting</a>
+      <a href="collection.html?col=outdoor" class="nav-item">Outdoor</a>
+      <a href="collection.html?col=office" class="nav-item">Office</a>
+    </nav>
+    <button class="nav-more" id="navMore" aria-label="More collections"><span>More</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
+      <a href="search.html" class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></a>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-badge" id="cartBadge">0</span></button>
+      <a href="login.html" class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- ══════════════ MOBILE DRAWER ══════════════ -->
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Shop collections">
+  <div class="mob-drawer__inner">
+    <nav class="mob-drawer__collections" id="collectionNav" aria-label="Collections">
+      <div class="col-item active" data-col="new-in" role="button" tabindex="0"><div class="col-item__name">New In</div><div class="col-item__count">8 items</div></div>
+      <div class="col-item" data-col="living" role="button" tabindex="0"><div class="col-item__name">Living</div><div class="col-item__count">6 items</div></div>
+      <div class="col-item" data-col="bedroom" role="button" tabindex="0"><div class="col-item__name">Bedroom</div><div class="col-item__count">5 items</div></div>
+      <div class="col-item" data-col="kitchen" role="button" tabindex="0"><div class="col-item__name">Kitchen</div><div class="col-item__count">7 items</div></div>
+      <div class="col-item" data-col="lighting" role="button" tabindex="0"><div class="col-item__name">Lighting</div><div class="col-item__count">4 items</div></div>
+      <div class="col-item" data-col="outdoor" role="button" tabindex="0"><div class="col-item__name">Outdoor</div><div class="col-item__count">5 items</div></div>
+      <div class="col-item" data-col="office" role="button" tabindex="0"><div class="col-item__name">Office</div><div class="col-item__count">4 items</div></div>
+    </nav>
+    <div class="mob-drawer__products" id="productsPanel">
+      <div class="col-section active" data-section="new-in"><div class="col-section__head"><span class="col-section__title">New In</span><span class="col-section__count">8 items</span></div><div class="col-section__grid" id="grid-new-in"></div></div>
+      <div class="col-section" data-section="living"><div class="col-section__head"><span class="col-section__title">Living</span><span class="col-section__count">6 items</span></div><div class="col-section__grid" id="grid-living"></div></div>
+      <div class="col-section" data-section="bedroom"><div class="col-section__head"><span class="col-section__title">Bedroom</span><span class="col-section__count">5 items</span></div><div class="col-section__grid" id="grid-bedroom"></div></div>
+      <div class="col-section" data-section="kitchen"><div class="col-section__head"><span class="col-section__title">Kitchen</span><span class="col-section__count">7 items</span></div><div class="col-section__grid" id="grid-kitchen"></div></div>
+      <div class="col-section" data-section="lighting"><div class="col-section__head"><span class="col-section__title">Lighting</span><span class="col-section__count">4 items</span></div><div class="col-section__grid" id="grid-lighting"></div></div>
+      <div class="col-section" data-section="outdoor"><div class="col-section__head"><span class="col-section__title">Outdoor</span><span class="col-section__count">5 items</span></div><div class="col-section__grid" id="grid-outdoor"></div></div>
+      <div class="col-section" data-section="office"><div class="col-section__head"><span class="col-section__title">Office</span><span class="col-section__count">4 items</span></div><div class="col-section__grid" id="grid-office"></div></div>
+    </div>
+  </div>
+  <div class="mob-drawer__footer"><a href="collection.html" class="drawer-cta">Shop All Collections →</a></div>
+</div>
+
+<!-- ══════════════ CART DRAWER ══════════════ -->
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="cart-drawer__header"><span class="cart-drawer__title">Your Cart</span><button class="cart-drawer__close" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="cart-drawer__body">
+    <div class="cart-empty" id="cartEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>Your cart is empty</p></div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-drawer__footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">£0</span></div>
+    <button class="cart-checkout" onclick="showToast('Checkout coming soon!')">Checkout</button>
+  </div>
+</div>
+
+<!-- ══════════════ BREADCRUMBS ══════════════ -->
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="index.html">Home</a>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+  <span id="breadCol">Collections</span>
+</nav>
+
+<!-- ══════════════ COLLECTION HEADER ══════════════ -->
+<section class="page-section" style="padding-top:20px;padding-bottom:20px;">
+  <div class="section-inner">
+    <div class="section-head" style="margin-bottom:0;">
+      <div>
+        <h2 id="colTitle">All Collections</h2>
+        <p id="colDesc">Browse our curated selection of home essentials</p>
+      </div>
+      <span style="font-size:13px;color:var(--muted);" id="colCount">39 items</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FILTER BAR ══════════════ -->
+<div class="filter-bar">
+  <div class="filter-group">
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="sale">On Sale</button>
+    <button class="filter-chip" data-filter="new">New</button>
+    <button class="filter-chip" data-filter="hot">Popular</button>
+  </div>
+  <div class="filter-sort">
+    <select id="sortSelect">
+      <option value="default">Sort by</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name">Name A-Z</option>
+    </select>
+  </div>
+</div>
+
+<!-- ══════════════ PRODUCT GRID ══════════════ -->
+<section class="page-section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="cq-wrapper">
+      <div class="product-grid" id="collectionGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Shop</h4><a href="collection.html?col=new-in">New In</a><a href="collection.html?col=living">Living</a><a href="collection.html?col=bedroom">Bedroom</a><a href="collection.html?col=kitchen">Kitchen</a><a href="collection.html?col=lighting">Lighting</a></div>
+      <div class="footer-col"><h4>Help</h4><a href="#">Shipping & Returns</a><a href="#">Track Order</a><a href="#">FAQ</a><a href="#">Contact Us</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Sustainability</a><a href="#">Press</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Maison. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4c0 2.2-1.8 4-4 4"/><path d="M12 16l-2 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="page-transition" id="pageTransition"></div>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  const params = new URLSearchParams(window.location.search);
+  const colId = params.get('col');
+  const grid = document.getElementById('collectionGrid');
+  const title = document.getElementById('colTitle');
+  const desc = document.getElementById('colDesc');
+  const count = document.getElementById('colCount');
+  const bread = document.getElementById('breadCol');
+
+  let allProducts = Object.values(PRODUCTS);
+  if(colId && COLLECTIONS[colId]) {
+    allProducts = COLLECTIONS[colId].items.map(id=>PRODUCTS[id]);
+    title.textContent = COLLECTIONS[colId].name;
+    desc.textContent = `Browse our ${COLLECTIONS[colId].name.toLowerCase()} collection`;
+    count.textContent = `${COLLECTIONS[colId].count} items`;
+    bread.textContent = COLLECTIONS[colId].name;
+    if(document.querySelector(`[data-col="${colId}"]`)) {
+      switchCollection(colId);
+    }
+  } else {
+    title.textContent = 'All Collections';
+    desc.textContent = 'Browse our curated selection of home essentials';
+    count.textContent = `${allProducts.length} items`;
+    bread.textContent = 'Collections';
+  }
+
+  function render(products) {
+    grid.innerHTML = products.map(p=>renderProductCard(p)).join('');
+    if(typeof gsap !== 'undefined') {
+      gsap.from(grid.querySelectorAll('.product-card'), {y:30, opacity:0, duration:.5, stagger:.06, ease:'power3.out'});
+    }
+  }
+  render(allProducts);
+
+  // Filter
+  document.querySelectorAll('.filter-chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      let filtered = allProducts;
+      if(filter !== 'all') filtered = allProducts.filter(p=>p.tag === filter || (filter==='hot' && ['hot','bestseller','top-pick'].includes(p.tagText.toLowerCase())));
+      render(filtered);
+    });
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', e=>{
+    let sorted = [...allProducts];
+    switch(e.target.value) {
+      case 'price-asc': sorted.sort((a,b)=>a.price-b.price); break;
+      case 'price-desc': sorted.sort((a,b)=>b.price-a.price); break;
+      case 'name': sorted.sort((a,b)=>a.name.localeCompare(b.name)); break;
+    }
+    render(sorted);
+  });
+});
+</script>
+</body>
+</html>
